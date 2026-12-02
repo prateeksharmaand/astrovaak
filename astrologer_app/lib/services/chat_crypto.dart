@@ -70,7 +70,7 @@ class ChatCrypto {
   }
 
   Future<Map<String, dynamic>?> _fetchBackup() async {
-    final r = await http.get(Uri.parse('$apiBase/chat-keys/me'), headers: await _authHeaders());
+    final r = await http.get(Uri.parse('$apiBase/chat-keys/me'), headers: await _authHeaders()).timeout(const Duration(seconds: 10));
     if (r.statusCode != 200) throw ChatKeyException('Could not reach the server (${r.statusCode})');
     return (jsonDecode(r.body) as Map<String, dynamic>)['key'] as Map<String, dynamic>?;
   }
